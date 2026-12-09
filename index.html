@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCIENCE LAB — Virtual Ilmiy Laboratoriya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <div class="lab-bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandHomeBtn" type="button" aria-label="Bosh sahifaga qaytish">
+        <span class="brand-badge">SL</span>
+        <span class="brand-text">
+          <strong>SCIENCE LAB</strong>
+          <small>Virtual Ilmiy Laboratoriya</small>
+        </span>
+      </button>
+
+      <button class="mobile-menu-toggle" id="mobileMenuBtn" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Asosiy navigatsiya">
+        <button class="nav-link active" data-page="home" type="button">Bosh sahifa</button>
+        <button class="nav-link" data-page="physics" type="button">Fizika</button>
+        <button class="nav-link" data-page="chemistry" type="button">Kimyo</button>
+        <button class="nav-link" data-page="biology" type="button">Biologiya</button>
+        <button class="nav-link" data-page="solar" type="button">Quyosh tizimi</button>
+        <button class="nav-link" data-page="tests" type="button">Testlar</button>
+        <button class="nav-link" data-page="results" type="button">Natijalar</button>
+        <button class="nav-link" data-page="ranking" type="button">Reyting</button>
+      </nav>
+
+      <div class="student-pill" title="Joriy tadqiqotchi">
+        <span class="status-dot"></span>
+        <span id="currentStudentName">Aziza Karimova</span>
+        <span class="xp-chip" id="headerXp">0 XP</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- BOSH SAHIFA -->
+    <section class="page active" id="page-home">
+      <div class="hero card glass">
+        <div class="hero-content">
+          <div class="eyebrow">XAVFSIZ TA'LIMIY SIMULYATSIYALAR • INTERAKTIV FAN MARKAZI</div>
+          <h1>Tabiat qonunlarini <span>virtual laboratoriyada</span> kashf eting</h1>
+          <p>
+            Fizika, kimyo, biologiya va astronomiya bo‘yicha xavfsiz interaktiv simulyatsiyalar,
+            3D molekula modellari, virtual mikroskop, ilmiy testlar, natijalar jurnali va o‘quvchilar reytingi.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-page="physics" type="button">Fizika laboratoriyasi</button>
+            <button class="btn btn-secondary" data-page="chemistry" type="button">3D Molekulalar va Kimyo</button>
+            <button class="btn btn-ghost" data-page="tests" type="button">Ilmiy testni boshlash</button>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="mini-stat">
+            <span class="mono">4+</span>
+            <small>Alohida fan moduli</small>
+          </div>
+          <div class="mini-stat">
+            <span class="mono" id="homeExperimentsCount">0</span>
+            <small>Bajarilgan tajribalar</small>
+          </div>
+          <div class="mini-stat">
+            <span class="mono" id="homeAvgScore">0%</span>
+            <small>Test o‘rtacha aniqligi</small>
+          </div>
+          <div class="mini-stat">
+            <span class="mono">100%</span>
+            <small>Xavfsiz o‘quv muhiti</small>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Fan laboratoriyalari va bo‘limlar</h2>
+      <div class="subjects-grid">
+        <article class="subject-card card" data-page="physics">
+          <div class="subject-top">
+            <span class="subject-tag phys">FIZIKA</span>
+            <span class="mono">g = 9.81 m/s²</span>
+          </div>
+          <h3>Fizika laboratoriyasi</h3>
+          <p>Mayatnik tebranishi, uzunlik, massa va gravitatsiyaning davrga ta’sirini real vaqtda o‘lchang.</p>
+          <span class="card-link">Laboratoriyaga kirish →</span>
+        </article>
+
+        <article class="subject-card card" data-page="chemistry">
+          <div class="subject-top">
+            <span class="subject-tag chem">KIMYO</span>
+            <span class="mono">3D / 2D</span>
+          </div>
+          <h3>Kimyo va 3D Molekulalar</h3>
+          <p>H₂O, CO₂, CH₄, NH₃ va C₂H₅OH molekulalarini 3D aylantiring va xavfsiz o‘quv reaksiyalarni sinang.</p>
+          <span class="card-link">Laboratoriyaga kirish →</span>
+        </article>
+
+        <article class="subject-card card" data-page="biology">
+          <div class="subject-top">
+            <span class="subject-tag bio">BIOLOGIYA</span>
+            <span class="mono">40x – 400x</span>
+          </div>
+          <h3>Biologiya va Virtual Mikroskop</h3>
+          <p>O‘simlik hujayrasi, hayvon hujayrasi, infuzoriya va piyoz po‘sti namunalari ustida fokus va kattalashtirishni sozlang.</p>
+          <span class="card-link">Laboratoriyaga kirish →</span>
+        </article>
+
+        <article class="subject-card card" data-page="solar">
+          <div class="subject-top">
+            <span class="subject-tag astro">ASTRONOMIYA</span>
+            <span class="mono">8 SAYYORA</span>
+          </div>
+          <h3>Quyosh tizimi simulyatori</h3>
+          <p>Sayyoralarning orbital tezligi, masofasi va tuzilishi bilan tanishing, orbita chiziqlarini boshqaring.</p>
+          <span class="card-link">Simulyatorni ochish →</span>
+        </article>
+
+        <article class="subject-card card" data-page="tests">
+          <div class="subject-top">
+            <span class="subject-tag test">TESTLAR</span>
+            <span class="mono">XP + BALL</span>
+          </div>
+          <h3>Ilmiy testlar markazi</h3>
+          <p>Fizika, kimyo, biologiya va astronomiya bo‘yicha bilimlaringizni sinang va natijalarni saqlang.</p>
+          <span class="card-link">Testlarni boshlash →</span>
+        </article>
+
+        <article class="subject-card card" data-page="ranking">
+          <div class="subject-top">
+            <span class="subject-tag rank">REYTING</span>
+            <span class="mono">TOP O‘QUVCHILAR</span>
+          </div>
+          <h3>Natijalar va Reyting</h3>
+          <p>Tajriba hisobotlarini kuzating, o‘quvchi ismini o‘zgartiring va umumiy reyting jadvalidagi o‘rningizni ko‘ring.</p>
+          <span class="card-link">Reytingni ko‘rish →</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 1. FIZIKA LABORATORIYASI -->
+    <section class="page" id="page-physics">
+      <div class="page-header">
+        <div>
+          <span class="badge phys">FIZIKA LABORATORIYASI</span>
+          <h2>Interaktiv Mayatnik va Mexanika Simulyatori</h2>
+          <p>Ip uzunligi, gravitatsiya va tebranish burchagini o‘zgartirib, davr (T) va chastota (f) qiymatlarini tekshiring.</p>
+        </div>
+        <button class="btn btn-primary" id="savePhysicsResultBtn" type="button">Tajriba natijasini saqlash</button>
+      </div>
+
+      <div class="lab-layout">
+        <div class="card sim-panel">
+          <canvas id="physicsCanvas" width="640" height="420"></canvas>
+          <div class="telemetry-bar">
+            <div class="metric">
+              <small>Nazariy davr (T)</small>
+              <strong class="mono" id="physPeriod">2.01 s</strong>
+            </div>
+            <div class="metric">
+              <small>Chastota (f)</small>
+              <strong class="mono" id="physFreq">0.50 Hz</strong>
+            </div>
+            <div class="metric">
+              <small>Maksimal tezlik</small>
+              <strong class="mono" id="physMaxVel">0.00 m/s</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card controls-panel">
+          <h3>Tajriba parametrlari</h3>
+
+          <div class="control-group">
+            <label for="physLength">Ip uzunligi (L): <span class="mono" id="physLengthVal">1.00 m</span></label>
+            <input type="range" id="physLength" min="0.3" max="2.5" step="0.05" value="1.00" />
+          </div>
+
+          <div class="control-group">
+            <label for="physGravity">Gravitatsiya (g): <span class="mono" id="physGravityVal">9.81 m/s²</span></label>
+            <input type="range" id="physGravity" min="1.6" max="24.8" step="0.01" value="9.81" />
+            <div class="preset-chips">
+              <button type="button" class="chip" data-g="1.62">Oy (1.62)</button>
+              <button type="button" class="chip" data-g="3.72">Mars (3.72)</button>
+              <button type="button" class="chip" data-g="9.81">Yer (9.81)</button>
+              <button type="button" class="chip" data-g="24.79">Yupiter (24.79)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="physAngle">Boshlang‘ich burchak (θ₀): <span class="mono" id="physAngleVal">25°</span></label>
+            <input type="range" id="physAngle" min="5" max="60" step="1" value="25" />
+          </div>
+
+          <div class="control-group">
+            <label for="physMass">Yuk massasi (m): <span class="mono" id="physMassVal">1.0 kg</span></label>
+            <input type="range" id="physMass" min="0.2" max="5.0" step="0.1" value="1.0" />
+          </div>
+
+          <div class="control-actions">
+            <button class="btn btn-secondary" id="togglePhysicsBtn" type="button">To‘xtatish / Davom</button>
+            <button class="btn btn-ghost" id="resetPhysicsBtn" type="button">Qayta sozlash</button>
+          </div>
+
+          <div class="info-box">
+            <strong>Ilmiy xulosa:</strong> Kichik burchaklarda matematik mayatnik tebranish davri $T = 2\pi\sqrt{L/g}$ formula bilan aniqlanadi va yuk massasiga bog‘liq emas.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KIMYO LABORATORIYASI -->
+    <section class="page" id="page-chemistry">
+      <div class="page-header">
+        <div>
+          <span class="badge chem">KIMYO LABORATORIYASI</span>
+          <h2>3D Molekula Modellari va Xavfsiz O‘quv Reaksiyalar</h2>
+          <p>Molekulalarni sichqoncha yoki barmoq bilan aylantiring, atom bog‘lanishlarini ko‘ring va xavfsiz reaksiyalarni sinang.</p>
+        </div>
+        <button class="btn btn-primary" id="saveChemResultBtn" type="button">Kimyo natijasini saqlash</button>
+      </div>
+
+      <div class="lab-layout">
+        <div class="card sim-panel">
+          <div class="mol-tabs" id="moleculeTabs">
+            <button type="button" class="mol-tab active" data-mol="H2O">Suv (H₂O)</button>
+            <button type="button" class="mol-tab" data-mol="CO2">Karbonat angidrid (CO₂)</button>
+            <button type="button" class="mol-tab" data-mol="CH4">Metan (CH₄)</button>
+            <button type="button" class="mol-tab" data-mol="NH3">Ammiak (NH₃)</button>
+            <button type="button" class="mol-tab" data-mol="C2H5OH">Etanol (C₂H₅OH)</button>
+          </div>
+
+          <canvas id="moleculeCanvas" width="640" height="390"></canvas>
+
+          <div class="mol-meta">
+            <div>
+              <strong id="molTitle">Suv molekulasi (H₂O)</strong>
+              <p id="molDesc">Burchakli geometriya (~104.5°). Bitta kislorod atomi ikkita vodorod atomi bilan kovalent bog‘langan.</p>
+            </div>
+            <div class="mol-legend">
+              <span><i class="dot h"></i> H (Vodorod)</span>
+              <span><i class="dot o"></i> O (Kislorod)</span>
+              <span><i class="dot c"></i> C (Uglerod)</span>
+              <span><i class="dot n"></i> N (Azot)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card controls-panel">
+          <h3>3D Boshqaruv va Xavfsiz Reaksiya</h3>
+
+          <div class="control-group">
+            <label for="molAutoRotate">
+              <input type="checkbox" id="molAutoRotate" checked /> Avtomatik 3D aylanish
+            </label>
+          </div>
+
+          <div class="control-actions">
+            <button class="btn btn-ghost" id="resetMolViewBtn" type="button">3D burchakni tiklash</button>
+          </div>
+
+          <hr class="divider" />
+
+          <h4>Xavfsiz o‘quv reaksiya stendi</h4>
+          <p class="small-muted">Faqat xavfsiz, ta’limiy kimyoviy jarayonlar tanlangan.</p>
+
+          <div class="control-group">
+            <label for="reagentA">1-modda:</label>
+            <select id="reagentA" class="select-input">
+              <option value="NaHCO3">Natriy gidrokarbonat (NaHCO₃ — ichimlik sodasi)</option>
+              <option value="CaCO3">Kaltsiy karbonat (CaCO₃ — bo‘r)</option>
+              <option value="CuSO4">Mis(II) sulfat eritmasi (CuSO₄)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="reagentB">2-modda:</label>
+            <select id="reagentB" class="select-input">
+              <option value="CH3COOH">Sirka kislotasi (CH₃COOH — o‘quv eritmasi)</option>
+              <option value="H2O">Distillangan suv (H₂O)</option>
+              <option value="Fe">Temir mix / plastinka (Fe)</option>
+            </select>
+          </div>
+
+          <button class="btn btn-secondary full-width" id="runReactionBtn" type="button">Reaksiyani o‘tkazish</button>
+
+          <div class="reaction-box" id="reactionOutput">
+            <strong>Kuzatuv:</strong> Moddalarni tanlang va «Reaksiyani o‘tkazish» tugmasini bosing.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BIOLOGIYA LABORATORIYASI -->
+    <section class="page" id="page-biology">
+      <div class="page-header">
+        <div>
+          <span class="badge bio">BIOLOGIYA LABORATORIYASI</span>
+          <h2>Virtual Mikroskop (40x – 400x)</h2>
+          <p>Preparatni tanlang, kattalashtirish obyektivini o‘zgartiring va nozik fokus (fine focus) yordamida hujayra tuzilmasini aniqlang.</p>
+        </div>
+        <button class="btn btn-primary" id="saveBioResultBtn" type="button">Mikroskop natijasini saqlash</button>
+      </div>
+
+      <div class="lab-layout">
+        <div class="card sim-panel">
+          <div class="microscope-viewport">
+            <canvas id="microscopeCanvas" width="520" height="420"></canvas>
+          </div>
+          <div class="telemetry-bar">
+            <div class="metric">
+              <small>Kattalashtirish</small>
+              <strong class="mono" id="bioMagReadout">100x</strong>
+            </div>
+            <div class="metric">
+              <small>Fokus aniqligi</small>
+              <strong class="mono" id="bioFocusReadout">92%</strong>
+            </div>
+            <div class="metric">
+              <small>Yorug‘lik</small>
+              <strong class="mono" id="bioLightReadout">75%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card controls-panel">
+          <h3>Mikroskop sozlamalari</h3>
+
+          <div class="control-group">
+            <label for="bioSpecimen">Tayyor mikropreparat:</label>
+            <select id="bioSpecimen" class="select-input">
+              <option value="plant">O‘simlik hujayrasi (kletchatka devor, xloroplast, yadro)</option>
+              <option value="animal">Hayvon hujayrasi (plazmatik membrana, mitoxondriya, yadro)</option>
+              <option value="paramecium">Infuzoriya-tufelka (kiprikchalar, vakuolalar)</option>
+              <option value="onion">Piyoz epidermisi hujayralari</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Obyektiv kattalashtirishi:</label>
+            <div class="preset-chips" id="magButtons">
+              <button type="button" class="chip" data-mag="40">40x</button>
+              <button type="button" class="chip active" data-mag="100">100x</button>
+              <button type="button" class="chip" data-mag="400">400x</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="bioFocus">Mikro-fokus vint (aniqlik): <span class="mono" id="bioFocusVal">50</span></label>
+            <input type="range" id="bioFocus" min="0" max="100" step="1" value="50" />
+          </div>
+
+          <div class="control-group">
+            <label for="bioLight">Kondensor yoritilishi: <span class="mono" id="bioLightVal">75%</span></label>
+            <input type="range" id="bioLight" min="20" max="100" step="1" value="75" />
+          </div>
+
+          <div class="info-box" id="bioNotes">
+            <strong>Hujayra ma’lumoti:</strong> O‘simlik hujayrasida mustahkam sellyuloza devori va fotosintez jarayoni kechadigan yashil xloroplastlar mavjud.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QUYOSH TIZIMI -->
+    <section class="page" id="page-solar">
+      <div class="page-header">
+        <div>
+          <span class="badge astro">ASTRONOMIYA SIMULYATORI</span>
+          <h2>Quyosh Tizimi va Sayyoralar Harakati</h2>
+          <p>Sayyoralarning Quyosh atrofidagi aylanishini kuzating, tezlikni boshqaring va sayyora ustiga bosib ma’lumot oling.</p>
+        </div>
+        <button class="btn btn-primary" id="saveSolarResultBtn" type="button">Kuzatuvni jurnalga yozish</button>
+      </div>
+
+      <div class="lab-layout">
+        <div class="card sim-panel">
+          <canvas id="solarCanvas" width="640" height="440"></canvas>
+          <div class="planet-bar" id="planetSelector"></div>
+        </div>
+
+        <div class="card controls-panel">
+          <h3>Orbital boshqaruv</h3>
+
+          <div class="control-group">
+            <label for="solarSpeed">Vaqt tezligi: <span class="mono" id="solarSpeedVal">1.0x</span></label>
+            <input type="range" id="solarSpeed" min="0" max="5" step="0.2" value="1.0" />
+          </div>
+
+          <div class="control-group">
+            <label for="toggleOrbits">
+              <input type="checkbox" id="toggleOrbits" checked /> Orbita trayektoriyalarini ko‘rsatish
+            </label>
+          </div>
+
+          <div class="planet-card" id="planetInfoCard">
+            <h3 id="planetName">Yer</h3>
+            <p id="planetSummary">Hayot mavjudligi aniqlangan yagona sayyora. Quyoshdan o‘rtacha masofasi 1 astronomik birlik (149.6 mln km).</p>
+            <div class="planet-specs">
+              <div><small>Quyoshgacha masofa</small><strong class="mono" id="planetDist">149.6 mln km</strong></div>
+              <div><small>Aylanish davri</small><strong class="mono" id="planetPeriod">365.25 kun</strong></div>
+              <div><small>Yo‘ldoshlari</small><strong class="mono" id="planetMoons">1 (Oy)</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ILMIY TESTLAR -->
+    <section class="page" id="page-tests">
+      <div class="page-header">
+        <div>
+          <span class="badge test">ILMIY TESTLAR</span>
+          <h2>Fanlararo Bilim Sinovi</h2>
+          <p>Savollarga javob bering, to‘g‘ri javoblar uchun XP to‘plang va natijangizni reytingga qo‘shing.</p>
+        </div>
+        <div class="filter-group" id="testSubjectFilter">
+          <button type="button" class="chip active" data-subject="all">Barchasi</button>
+          <button type="button" class="chip" data-subject="Fizika">Fizika</button>
+          <button type="button" class="chip" data-subject="Kimyo">Kimyo</button>
+          <button type="button" class="chip" data-subject="Biologiya">Biologiya</button>
+          <button type="button" class="chip" data-subject="Astronomiya">Astronomiya</button>
+        </div>
+      </div>
+
+      <div class="card quiz-card" id="quizContainer"></div>
+    </section>
+
+    <!-- 6. TAJRIBALAR NATIJALARI -->
+    <section class="page" id="page-results">
+      <div class="page-header">
+        <div>
+          <span class="badge">NATIJALAR JURNALI</span>
+          <h2>Bajarilgan Tajribalar va Test Hisobotlari</h2>
+          <p>Laboratoriyalarda saqlangan barcha o‘lchovlar, kuzatuvlar va test ballari shu yerda jamlanadi.</p>
+        </div>
+        <button class="btn btn-ghost" id="clearResultsBtn" type="button">Jurnalni tozalash</button>
+      </div>
+
+      <div class="card table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Vaqt</th>
+              <th>Fan</th>
+              <th>Tajriba / Faoliyat</th>
+              <th>Natija / Ko‘rsatkich</th>
+              <th>XP</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. O‘QUVCHILAR REYTINGI -->
+    <section class="page" id="page-ranking">
+      <div class="page-header">
+        <div>
+          <span class="badge rank">REYTING JADVALI</span>
+          <h2>O‘quvchilar Ilmiy Reytingi</h2>
+          <p>To‘plangan tajriba ballari (XP) asosida eng faol tadqiqotchi o‘quvchilar ro‘yxati.</p>
+        </div>
+      </div>
+
+      <div class="card student-profile-bar">
+        <div class="control-group inline-grow">
+          <label for="studentNameInput">O‘quvchi ismi va familiyasi:</label>
+          <input type="text" id="studentNameInput" class="text-input" placeholder="Masalan: Jasurbek Aliyev" maxlength="40" />
+        </div>
+        <button class="btn btn-primary" id="updateStudentNameBtn" type="button">Ismini saqlash</button>
+      </div>
+
+      <div class="card table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>O‘rin</th>
+              <th>O‘quvchi</th>
+              <th>Daraja</th>
+              <th>Tajribalar</th>
+              <th>Jami XP</th>
+            </tr>
+          </thead>
+          <tbody id="rankingTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
